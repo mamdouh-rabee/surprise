@@ -336,7 +336,7 @@ section{scroll-margin-top:76px}
   text-shadow:0 2px 10px rgba(255,107,139,.45);will-change:transform,opacity;
   animation:tapHeart 1.15s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes tapHeart{
-  0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0deg)}
-  18%{opacity:.95}
+  0%{opacity:.95;transform:translate(0,0) scale(.7) rotate(0deg)}
+  96%{opacity:.95}
   100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot))}
 }

@@ -225,14 +225,17 @@
       if (!heartsAllowed() || live > 40) return;
       for (var i = 0; i < n; i++) {
         var el = document.createElement("span");
+        var startY = Math.max(0, y + (Math.random() - 0.5) * 16);
         el.className = "tap-heart";
         el.textContent = "♥";
         el.style.left = (x + (Math.random() - 0.5) * 26) + "px";
-        el.style.top = (y + (Math.random() - 0.5) * 16) + "px";
+        el.style.top = startY.toFixed(1) + "px";
         el.style.fontSize = (10 + Math.random() * 13).toFixed(1) + "px";
         el.style.setProperty("--dx", ((Math.random() - 0.5) * 80).toFixed(1) + "px");
-        el.style.setProperty("--dy", (-(55 + Math.random() * 85)).toFixed(1) + "px");
+        el.style.setProperty("--dy", (-startY).toFixed(1) + "px");
         el.style.setProperty("--rot", ((Math.random() - 0.5) * 50).toFixed(1) + "deg");
+        el.style.animationDuration = Math.max(0.15, startY / 80).toFixed(2) + "s";
+        el.style.animationTimingFunction = "linear";
         el.style.animationDelay = (i * 45) + "ms";
         live++;
         (function (node) {
